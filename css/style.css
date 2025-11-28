@@ -1,0 +1,138 @@
+:root{
+    --Green500: hsl(158, 36%, 37%);
+    --Green700: hsl(158, 42%, 18%);
+    --Black: hsl(212, 21%, 14%);
+    --Grey: hsl(228, 12%, 48%);
+    --Cream: hsl(30, 38%, 92%);
+    --White: hsl(0, 0%, 100%);
+    --Fontmonset: 'Montserrat';
+    --Fontfraunces: 'Fraunces';
+}
+html{
+    font-size: 62.5%;
+    box-sizing: border-box;
+}
+*, *::before, *::after{
+    box-sizing: inherit;
+}
+body{
+    background-color: var(--Cream);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+/*utilidades*/
+.no-margin{
+    margin: 0;
+}
+/*card*/
+.card{
+    background-color: var(--White);
+    width: 90%;
+    max-width: 35rem;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    border-radius: 1rem;
+
+    transition: max-width 0.5s ease-in-out, transform 0.3s ease ;
+}
+@media (min-width: 720px) {
+    .card{
+        grid-template-columns: 1fr 1fr;
+        max-width: 60rem;
+    }
+}
+/*card__imagen*/
+.card__imagen img{
+    width: 100%;
+    display: block;
+    border-radius: 1rem 1rem 0rem 0rem;
+}
+@media (min-width: 720px) {
+    
+    .card__imagen img{
+        width: 100%;
+        height: 100%;
+        border-radius: 1rem 0rem 0rem 1rem;
+        object-fit: cover;
+    }
+}
+/*card__informacion*/
+.card__informacion{
+    display: flex;
+    flex-direction: column;
+    padding: 3rem;
+}
+.card__perfume{
+    font-family: var(--Fontmonset);
+    font-size: 1.3rem;
+    color: var(--Grey);
+    font-weight: 300;
+    margin: 0rem 0rem 1.5rem 0rem;
+    letter-spacing: .5rem;
+}
+.card__titulo{
+    font-family: var(--Fontfraunces);
+    font-size: clamp(3rem, 4vw, 3.5rem);
+    margin: 0;
+}
+.card__descripcion{
+    font-family: var(--Fontmonset);
+    font-size: 1.5rem;
+    color: var(--Grey);
+    font-weight: 500;
+    line-height: 1.3;
+}
+@media (min-width: 720px) {
+    .card__descripcion{
+        line-height: 1.5;
+        margin-top: 2rem;
+    }
+}
+.card__precio{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+.card__precio--verde{
+    font-family: var(--Fontfraunces);
+    color: var(--Green500);
+    font-size: clamp(3rem, 4vw, 3.5rem);
+    font-weight: 900;
+    margin: 0;
+}
+.card__precio--gris{
+    font-family: var(--Fontfraunces);
+    color: var(--Grey);
+    font-size: clamp(1rem, 4vw, 1.5rem);
+    text-decoration: line-through;
+}
+.card__boton{
+    display: flex;
+    background-color: var(--Green500);
+    padding: 2rem;
+    border-radius: 1rem;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+.card__boton a:hover{
+    cursor: pointer;
+    background-color: var(--Green700);
+}
+
+@media (min-width: 720px) {
+    .card__boton{
+        margin-top: 2rem;
+    }
+}
+.card__boton a{
+    color: var(--White);
+    text-decoration: none;
+    font-family: var(--Fontmonset);
+    font-weight: 800;
+    font-size: 1.5rem;
+}
